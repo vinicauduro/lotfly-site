@@ -334,10 +334,11 @@ button, .botao, summary, .pasta__aba, .atalhos button { -webkit-user-select: non
 @media (prefers-reduced-motion: no-preference) {
   .js .entra { opacity: 0; transform: translateY(24px); transition: opacity 640ms var(--ease), transform 640ms var(--ease); transition-delay: calc(var(--n, 0) * 75ms); }
   .js .entra.visto { opacity: 1; transform: none; }
-  .js .pasta { transform: translateY(40px); opacity: 0; transition: transform 800ms var(--ease), opacity 800ms ease; transition-delay: calc(200ms + var(--p, 0) * 90ms); }
+  /* a entrada usa transform; o levantar no mouse usa translate, para um não apagar a transição do outro */
+  .pasta { transition: translate 260ms var(--ease); }
+  .js .pasta { transform: translateY(40px); opacity: 0; transition: transform 800ms var(--ease) calc(200ms + var(--p, 0) * 90ms), opacity 800ms ease calc(200ms + var(--p, 0) * 90ms), translate 260ms var(--ease); }
   .js .carregou .pasta { transform: none; opacity: 1; }
-  .pasta:not(.pasta--aberta) { transition: transform 260ms var(--ease); }
-  .carregou a.pasta:hover { transform: translateY(-10px); }
+  .carregou a.pasta:hover { translate: 0 -10px; }
   .pasta__quadras img { animation: sobrevoo 20s ease-in-out infinite alternate; transform-origin: 50% 50%; }
   @keyframes sobrevoo { from { transform: scale(1); } to { transform: scale(1.05); } }
 }
